@@ -1,0 +1,10 @@
+version: 1
+id: >-
+  tp-git-tp-5d5ddc82-d742-429b-b4e4-084a0b331c63-6ef0a08bd263fb443cdf8cb7df67dd8f
+name: delivs
+description: sss
+directories:
+  scripts: Scripts
+  data: Data
+  utilities: Utilities
+  reports: Reports
