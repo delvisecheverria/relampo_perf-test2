@@ -1,0 +1,361 @@
+test:
+  name: Recording from www.testingyes.com - my_script
+  description: ''
+  version: '1.0'
+  recorded_at: '2026-06-09T01:23:19Z'
+  recorded_from: http://www.testingyes.com
+data_source:
+  type: csv
+  mode: sequential
+  path: logged_users.csv
+  name: Data Source
+http_defaults:
+  base_url: http://www.testingyes.com
+  follow_redirects: true
+  headers:
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+    Accept-Encoding: gzip, deflate
+    Accept-Language: en-US,en;q=0.9
+    Priority: u=0, i
+    User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:151.0) Gecko/20100101 Firefox/151.0
+scenarios:
+  - name: Recorded Scenario
+    load:
+      type: constant
+      users: 1
+      duration: 1m
+      ramp_up: 1s
+      iterations: 1
+    cookies:
+      mode: auto
+    steps:
+      - request:
+          request_id: 1
+          name: '[1] GET /demo'
+          method: GET
+          url: /demo
+          chain_id: rc-1
+          chain_role: parent
+          recorded_at: '2026-06-09T01:23:19.83206Z'
+          response_preview:
+            status: 301
+            size_bytes: 279
+            time_ms: 148
+          enabled: true
+          extractors:
+            - type: regex
+              from: body
+              var: securityToken
+              default: Regex value not found
+              pattern: (?is)(?:var|let|const)\s+securityToken\s*=\s*["']([^"']+)["']
+              group: 1
+              variable: securityToken
+              capture_mode: first
+              match_no: 1
+              template: $1$
+          assertions:
+            - type: contains
+              value: sddsdsdsd
+            - type: status
+              value: '432'
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=16e5d797834dcb95555c95587f1754b4; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 2
+          name: '[2] GET /demo/'
+          method: GET
+          url: /demo/
+          enabled: false
+          chain_id: rc-1
+          chain_role: final
+          recorded_at: '2026-06-09T01:23:19.996674Z'
+          response_preview:
+            status: 200
+            size_bytes: 4544
+            time_ms: 252
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=16e5d797834dcb95555c95587f1754b4; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 3
+          name: '[3] GET /demo/index.php?main_page=login'
+          method: GET
+          url: /demo/index.php?main_page=login
+          recorded_at: '2026-06-09T01:23:22.260793Z'
+          response_preview:
+            status: 200
+            size_bytes: 13586
+            time_ms: 297
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=16e5d797834dcb95555c95587f1754b4; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 4
+          name: '[4] POST /demo/index.php?main_page=login&action=process'
+          method: POST
+          url: /demo/index.php?main_page=login&action=process
+          body:
+            - securityToken: '{{securityToken}}'
+            - email_address: tester0001@testingyes.com
+            - password: tester12345
+            - securityToken: '{{securityToken}}'
+          chain_id: rc-4
+          chain_role: parent
+          recorded_at: '2026-06-09T01:23:49.478728Z'
+          response_preview:
+            status: 302
+            size_bytes: 0
+            time_ms: 331
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Content-Length: '156'
+            Content-Type: application/x-www-form-urlencoded
+            Cookie: zenid=16e5d797834dcb95555c95587f1754b4; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Origin: http://www.testingyes.com
+            Referer: http://www.testingyes.com/demo/index.php?main_page=login
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 5
+          name: '[5] GET /demo/index.php?main_page=product_info&products_id=2'
+          method: GET
+          url: /demo/index.php?main_page=product_info&products_id=2
+          enabled: false
+          chain_id: rc-4
+          chain_role: final
+          recorded_at: '2026-06-09T01:23:49.820338Z'
+          response_preview:
+            status: 200
+            size_bytes: 5709
+            time_ms: 284
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=login
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 6
+          name: '[6] GET /demo/index.php?main_page=product_info&products_id=1'
+          method: GET
+          url: /demo/index.php?main_page=product_info&products_id=1
+          recorded_at: '2026-06-09T01:23:52.765656Z'
+          response_preview:
+            status: 200
+            size_bytes: 5710
+            time_ms: 294
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=product_info&products_id=2
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 7
+          name: '[7] POST /demo/index.php?main_page=product_info&products_id=1&action=add_product'
+          method: POST
+          url: /demo/index.php?main_page=product_info&products_id=1&action=add_product
+          body:
+            cart_quantity: '1'
+            products_id: '1'
+            securityToken: '{{securityToken}}'
+          chain_id: rc-7
+          chain_role: parent
+          recorded_at: '2026-06-09T01:23:54.533907Z'
+          response_preview:
+            status: 302
+            size_bytes: 0
+            time_ms: 155
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Content-Type: multipart/form-data
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Origin: http://www.testingyes.com
+            Referer: http://www.testingyes.com/demo/index.php?main_page=product_info&products_id=1
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 8
+          name: '[8] GET /demo/index.php?main_page=shopping_cart'
+          method: GET
+          url: /demo/index.php?main_page=shopping_cart
+          enabled: false
+          chain_id: rc-7
+          chain_role: final
+          recorded_at: '2026-06-09T01:23:54.693973Z'
+          response_preview:
+            status: 200
+            size_bytes: 5633
+            time_ms: 244
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=product_info&products_id=1
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 9
+          name: '[9] GET /demo/index.php?main_page=checkout_shipping'
+          method: GET
+          url: /demo/index.php?main_page=checkout_shipping
+          recorded_at: '2026-06-09T01:23:56.007716Z'
+          response_preview:
+            status: 200
+            size_bytes: 5218
+            time_ms: 254
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=shopping_cart
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 10
+          name: '[10] POST /demo/index.php?main_page=checkout_shipping'
+          method: POST
+          url: /demo/index.php?main_page=checkout_shipping
+          body:
+            - securityToken: '{{securityToken}}'
+            - action: process
+            - shipping: item_item
+            - comments: ''
+          chain_id: rc-10
+          chain_role: parent
+          recorded_at: '2026-06-09T01:23:58.101662Z'
+          response_preview:
+            status: 302
+            size_bytes: 0
+            time_ms: 222
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Content-Length: '90'
+            Content-Type: application/x-www-form-urlencoded
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Origin: http://www.testingyes.com
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_shipping
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 11
+          name: '[11] GET /demo/index.php?main_page=checkout_payment'
+          method: GET
+          url: /demo/index.php?main_page=checkout_payment
+          enabled: false
+          chain_id: rc-10
+          chain_role: final
+          recorded_at: '2026-06-09T01:23:58.328511Z'
+          response_preview:
+            status: 200
+            size_bytes: 6410
+            time_ms: 328
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_shipping
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 12
+          name: '[12] POST /demo/index.php?main_page=checkout_confirmation'
+          method: POST
+          url: /demo/index.php?main_page=checkout_confirmation
+          body:
+            - securityToken: '{{securityToken}}'
+            - action: submit
+            - dc_redeem_code: ''
+            - payment: moneyorder
+            - comments: ''
+          recorded_at: '2026-06-09T01:24:00.485359Z'
+          response_preview:
+            status: 200
+            size_bytes: 5735
+            time_ms: 302
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Content-Length: '105'
+            Content-Type: application/x-www-form-urlencoded
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Origin: http://www.testingyes.com
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_payment
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 13
+          name: '[13] POST /demo/index.php?main_page=checkout_process'
+          method: POST
+          url: /demo/index.php?main_page=checkout_process
+          body:
+            - securityToken: '{{securityToken}}'
+          chain_id: rc-13
+          chain_role: parent
+          recorded_at: '2026-06-09T01:24:02.537135Z'
+          response_preview:
+            status: 302
+            size_bytes: 0
+            time_ms: 257
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Content-Length: '46'
+            Content-Type: application/x-www-form-urlencoded
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Origin: http://www.testingyes.com
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_confirmation
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 14
+          name: '[14] GET /demo/index.php?main_page=checkout_success'
+          method: GET
+          url: /demo/index.php?main_page=checkout_success
+          enabled: false
+          chain_id: rc-13
+          chain_role: final
+          recorded_at: '2026-06-09T01:24:02.797854Z'
+          response_preview:
+            status: 200
+            size_bytes: 5473
+            time_ms: 310
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_confirmation
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 15
+          name: '[15] GET /demo/index.php?main_page=logoff'
+          method: GET
+          url: /demo/index.php?main_page=logoff
+          chain_id: rc-15
+          chain_role: parent
+          recorded_at: '2026-06-09T01:24:04.246565Z'
+          response_preview:
+            status: 302
+            size_bytes: 0
+            time_ms: 161
+          enabled: true
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_success
+            Upgrade-Insecure-Requests: '1'
+      - request:
+          request_id: 16
+          name: '[16] GET /demo/index.php?main_page=logoff'
+          method: GET
+          url: /demo/index.php?main_page=logoff
+          enabled: false
+          chain_id: rc-15
+          chain_role: final
+          recorded_at: '2026-06-09T01:24:04.412266Z'
+          response_preview:
+            status: 200
+            size_bytes: 4279
+            time_ms: 244
+          headers:
+            Connection: keep-alive
+            Cookie: zenid=8d59e6be5924487c263af885d73a18a0; ceid=335dd51fbbb3bc9f357dfb8a9a01b409
+            Referer: http://www.testingyes.com/demo/index.php?main_page=checkout_success
+            Upgrade-Insecure-Requests: '1'
